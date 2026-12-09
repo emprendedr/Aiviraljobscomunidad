@@ -14,38 +14,20 @@
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
-      --bg: #F3F2FF;
-      --surface: #FFFFFF;
-      --ink: #16123A;
-      --muted: #58557A;
-      --line: #DEDBF5;
-      --hero1: #2B1FD6;
-      --hero2: #6A1BD1;
+      --bg: #08060F;
+      --surface: #12101F;
+      --surface2: #1A1728;
+      --ink: #F4F2FF;
+      --muted: #A9A5D6;
+      --line: #2A2545;
+      --hero1: #1A0B3B;
+      --hero2: #2B1FD6;
       --accent: #FFC21A;
       --accent-ink: #2A1D00;
       --wa: #25D366;
       --wa-ink: #052611;
-      --num: #4B2FE0;
-      color-scheme: light;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0E0B2A;
-        --surface: #191442;
-        --ink: #F0EEFF;
-        --muted: #A9A5D6;
-        --line: #2B2565;
-        --num: #9C8BFF;
-        color-scheme: dark;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0E0B2A;
-      --surface: #191442;
-      --ink: #F0EEFF;
-      --muted: #A9A5D6;
-      --line: #2B2565;
       --num: #9C8BFF;
+      --glow: rgba(156, 139, 255, 0.35);
       color-scheme: dark;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -59,6 +41,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      background-image: radial-gradient(ellipse at 50% -20%, rgba(107, 27, 209, 0.18), transparent 60%);
     }
     .wrap {
       width: 100%;
@@ -71,13 +54,26 @@
       color: #fff;
       padding: 28px 0 56px;
       border-radius: 0 0 32px 32px;
-      box-shadow: 0 12px 32px rgba(43, 31, 214, 0.25);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -20%;
+      width: 70%;
+      height: 140%;
+      background: radial-gradient(circle, rgba(255, 194, 26, 0.12), transparent 65%);
+      pointer-events: none;
     }
     .brand {
       font-family: 'Bricolage Grotesque', system-ui, sans-serif;
       font-weight: 800;
       font-size: 1.2rem;
       letter-spacing: -0.01em;
+      position: relative;
     }
     .brand span { color: var(--accent); }
     h1 {
@@ -87,12 +83,14 @@
       line-height: 1.05;
       letter-spacing: -0.03em;
       margin: 44px 0 16px;
+      position: relative;
     }
     .lead {
       font-size: 1.1rem;
-      color: #E4E0FF;
+      color: #D8D3FF;
       max-width: 44ch;
       margin: 0 0 30px;
+      position: relative;
     }
     /* Botones con animación */
     .btn {
@@ -144,52 +142,57 @@
     .btn-wa {
       background: var(--wa);
       color: var(--wa-ink);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
     }
     .btn-wa:hover {
       box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
     }
-    .btn-yt {
-      background: var(--accent);
-      color: var(--accent-ink);
-      box-shadow: 0 6px 16px rgba(255, 194, 26, 0.35);
-      position: relative;
-    }
-    .btn-yt:hover {
-      box-shadow: 0 10px 28px rgba(255, 194, 26, 0.55);
-    }
-    .btn-yt:focus-visible {
-      outline-color: var(--num);
-    }
-    /* Animación de pulso sutil para los botones */
+    /* Animación de pulso sutil para el botón de WhatsApp */
     @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 0 rgba(37, 211, 102, 0.4); }
-      50% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 10px rgba(37, 211, 102, 0); }
+      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 8px 22px rgba(0,0,0,0.4), 0 0 0 10px rgba(37, 211, 102, 0); }
     }
     .btn-wa {
       animation: pulseGlow 2.8s ease-in-out infinite;
     }
-    .btn-yt {
-      animation: pulseGlow 2.8s ease-in-out infinite 0.4s;
-    }
     .note {
       font-size: 0.9rem;
-      color: #D3CEFF;
+      color: #B5AFFF;
       margin: 14px 0 0;
+      position: relative;
     }
-    .promo {
+    /* Contenedor del video */
+    .video-box {
       background: var(--surface);
-      border: 2px solid var(--accent);
+      border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 24px;
+      padding: 16px;
       margin: -28px 0 0;
       position: relative;
-      box-shadow: 0 10px 30px rgba(43, 31, 214, 0.12);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(156, 139, 255, 0.08);
     }
-    .promo p {
-      margin: 0 0 18px;
+    .video-box p {
+      margin: 0 0 14px;
       font-weight: 500;
       font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
     }
     .steps {
       list-style: none;
@@ -213,10 +216,12 @@
       color: var(--num);
       font-size: 1.5rem;
       line-height: 1.2;
+      text-shadow: 0 0 18px var(--glow);
     }
     .steps strong {
       display: block;
       font-weight: 700;
+      color: var(--ink);
     }
     .steps span {
       color: var(--muted);
@@ -226,11 +231,67 @@
       flex: 1;
       padding-bottom: 24px;
     }
+    /* Icono de WhatsApp animado con badge "1" */
+    .wa-float {
+      display: flex;
+      justify-content: center;
+      margin: 44px 0 8px;
+    }
+    .wa-icon-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: var(--wa-ink);
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.5);
+      animation: waRing 2.4s ease-in-out infinite;
+      transition: transform 0.2s ease;
+    }
+    .wa-icon-wrap:hover {
+      transform: scale(1.08);
+    }
+    .wa-icon-wrap svg {
+      width: 42px;
+      height: 42px;
+      fill: currentColor;
+    }
+    @keyframes waRing {
+      0% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.5); }
+      50% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 16px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .wa-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #FF3B30;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--bg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+      animation: badgePop 2.4s ease-in-out infinite;
+    }
+    @keyframes badgePop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
     footer .wrap {
       padding-top: 8px;
       padding-bottom: 28px;
       font-size: 0.85rem;
       color: var(--muted);
+      text-align: center;
     }
     @media (prefers-reduced-motion: reduce) {
       .btn {
@@ -242,6 +303,12 @@
       }
       .btn:hover {
         transform: none;
+      }
+      .wa-icon-wrap {
+        animation: none;
+      }
+      .wa-badge {
+        animation: none;
       }
     }
   </style>
@@ -264,11 +331,18 @@
 
   <main>
     <div class="wrap">
-      <div class="promo">
-        <p>Si todavía no tienes la nueva presentación de cómo funciona, haz clic en el botón para verla.</p>
-        <a class="btn btn-yt" href="https://youtu.be/TRQ9HXVQxNw?si=sXHa2PIuZ1jdEKqe" target="_blank" rel="noopener">
-          Ver la presentación
-        </a>
+      <!-- Cuadro de video incrustado -->
+      <div class="video-box">
+        <p>Si todavía no tienes la nueva presentación de cómo funciona, mírala aquí mismo:</p>
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/TRQ9HXVQxNw"
+            title="Presentación de cómo funciona Aiviraljobs"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            loading="lazy">
+          </iframe>
+        </div>
       </div>
 
       <ol class="steps">
@@ -291,6 +365,16 @@
           </div>
         </li>
       </ol>
+
+      <!-- Icono de WhatsApp animado con badge "1" -->
+      <div class="wa-float">
+        <div class="wa-icon-wrap" aria-label="Tienes un mensaje pendiente en WhatsApp">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.48-.29Z"/>
+          </svg>
+          <span class="wa-badge">1</span>
+        </div>
+      </div>
     </div>
   </main>
 
