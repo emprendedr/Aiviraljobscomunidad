@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aiviraljobs - Comunidad | Actívate por WhatsApp</title>
+  <meta name="description" content="Página de contacto de Aiviraljobs - Comunidad para personas que llegan desde YouTube. Actívate o reactívate por WhatsApp y mira la presentación actualizada.">
+  <meta name="claude:search" content="Página de contacto de Aiviraljobs - Comunidad para personas que llegan desde YouTube. Tiene un encabezado azul intenso, un botón verde de WhatsApp con mensaje ya escrito y un botón amarillo para ver la presentación de cómo funciona.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      --bg: #F3F2FF;
+      --surface: #FFFFFF;
+      --ink: #16123A;
+      --muted: #58557A;
+      --line: #DEDBF5;
+      --hero1: #2B1FD6;
+      --hero2: #6A1BD1;
+      --accent: #FFC21A;
+      --accent-ink: #2A1D00;
+      --wa: #25D366;
+      --wa-ink: #052611;
+      --num: #4B2FE0;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0E0B2A;
+        --surface: #191442;
+        --ink: #F0EEFF;
+        --muted: #A9A5D6;
+        --line: #2B2565;
+        --num: #9C8BFF;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0E0B2A;
+      --surface: #191442;
+      --ink: #F0EEFF;
+      --muted: #A9A5D6;
+      --line: #2B2565;
+      --num: #9C8BFF;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Manrope, system-ui, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+    .hero {
+      background: linear-gradient(150deg, var(--hero1), var(--hero2));
+      color: #fff;
+      padding: 28px 0 56px;
+      border-radius: 0 0 32px 32px;
+      box-shadow: 0 12px 32px rgba(43, 31, 214, 0.25);
+    }
+    .brand {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.01em;
+    }
+    .brand span { color: var(--accent); }
+    h1 {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.1rem, 9vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin: 44px 0 16px;
+    }
+    .lead {
+      font-size: 1.1rem;
+      color: #E4E0FF;
+      max-width: 44ch;
+      margin: 0 0 30px;
+    }
+    /* Botones con animación */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      padding: 16px 28px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1), box-shadow 0.2s ease, filter 0.2s ease;
+      will-change: transform;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.6s ease;
+      pointer-events: none;
+    }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+    .btn:hover::after {
+      transform: translateX(100%);
+    }
+    .btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+    .btn:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .btn svg {
+      width: 24px;
+      height: 24px;
+      fill: currentColor;
+      flex: none;
+    }
+    .btn-wa {
+      background: var(--wa);
+      color: var(--wa-ink);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+    .btn-wa:hover {
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
+    }
+    .btn-yt {
+      background: var(--accent);
+      color: var(--accent-ink);
+      box-shadow: 0 6px 16px rgba(255, 194, 26, 0.35);
+      position: relative;
+    }
+    .btn-yt:hover {
+      box-shadow: 0 10px 28px rgba(255, 194, 26, 0.55);
+    }
+    .btn-yt:focus-visible {
+      outline-color: var(--num);
+    }
+    /* Animación de pulso sutil para los botones */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 0 rgba(37, 211, 102, 0.4); }
+      50% { box-shadow: 0 8px 22px rgba(0,0,0,0.28), 0 0 0 10px rgba(37, 211, 102, 0); }
+    }
+    .btn-wa {
+      animation: pulseGlow 2.8s ease-in-out infinite;
+    }
+    .btn-yt {
+      animation: pulseGlow 2.8s ease-in-out infinite 0.4s;
+    }
+    .note {
+      font-size: 0.9rem;
+      color: #D3CEFF;
+      margin: 14px 0 0;
+    }
+    .promo {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 20px;
+      padding: 24px;
+      margin: -28px 0 0;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(43, 31, 214, 0.12);
+    }
+    .promo p {
+      margin: 0 0 18px;
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+    .steps {
+      list-style: none;
+      counter-reset: s;
+      margin: 40px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+    .steps li {
+      counter-increment: s;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 12px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .steps li::before {
+      content: counter(s);
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 800;
+      color: var(--num);
+      font-size: 1.5rem;
+      line-height: 1.2;
+    }
+    .steps strong {
+      display: block;
+      font-weight: 700;
+    }
+    .steps span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    main {
+      flex: 1;
+      padding-bottom: 24px;
+    }
+    footer .wrap {
+      padding-top: 8px;
+      padding-bottom: 28px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn {
+        transition: none;
+        animation: none;
+      }
+      .btn::after {
+        display: none;
+      }
+      .btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="wrap">
+      <div class="brand">Aiviraljobs <span>-</span> Comunidad</div>
+      <h1>Da el siguiente paso en la comunidad</h1>
+      <p class="lead">¿Vienes de YouTube? Escríbenos por WhatsApp para reactivarte o activarte. Te respondemos personalmente.</p>
+      <a class="btn btn-wa" href="https://wa.me/13232850508?text=Vengo%20de%20YouTube%20y%20me%20gustar%C3%ADa%20reactivarme%20-%20activarme%20en%20wealthstepbystep.%20Gracias%20mi%20nombre%20es%3A%20" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.48-.29Z"/>
+        </svg>
+        Escríbenos por WhatsApp
+      </a>
+      <p class="note">Se abrirá WhatsApp con el mensaje ya escrito. Solo agrega tu nombre y envía.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="wrap">
+      <div class="promo">
+        <p>Si todavía no tienes la nueva presentación de cómo funciona, haz clic en el botón para verla.</p>
+        <a class="btn btn-yt" href="https://youtu.be/TRQ9HXVQxNw?si=sXHa2PIuZ1jdEKqe" target="_blank" rel="noopener">
+          Ver la presentación
+        </a>
+      </div>
+
+      <ol class="steps">
+        <li>
+          <div>
+            <strong>Toca el botón de WhatsApp</strong>
+            <span>Se abre el chat con el mensaje listo.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Escribe tu nombre y envía</strong>
+            <span>Así sabemos quién eres y que vienes de YouTube.</span>
+          </div>
+        </li>
+        <li>
+          <div>
+            <strong>Te respondemos</strong>
+            <span>Te guiamos para reactivarte o activarte.</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">© Aiviraljobs - Comunidad</div>
+  </footer>
+</body>
+</html>
