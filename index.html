@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Aiviraljobs - Comunidad | Actívate por WhatsApp</title>
   <meta name="description" content="Página de contacto de Aiviraljobs - Comunidad para personas que llegan desde YouTube. Actívate o reactívate por WhatsApp y mira la presentación actualizada.">
-  <meta name="claude:search" content="Página de contacto de Aiviraljobs - Comunidad para personas que llegan desde YouTube. Tiene un encabezado azul intenso, un botón verde de WhatsApp con mensaje ya escrito y un botón amarillo para ver la presentación de cómo funciona.">
+  <meta name="claude:search" content="Página de contacto de Aiviraljobs - Comunidad para personas que llegan desde YouTube. Tiene un encabezado con degradado profesional, un botón verde de WhatsApp con mensaje ya escrito, un video incrustado y un icono de WhatsApp animado con badge.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -20,8 +20,9 @@
       --ink: #F4F2FF;
       --muted: #A9A5D6;
       --line: #2A2545;
-      --hero1: #1A0B3B;
-      --hero2: #2B1FD6;
+      --hero1: #0F0C29;
+      --hero2: #302B63;
+      --hero3: #24243E;
       --accent: #FFC21A;
       --accent-ink: #2A1D00;
       --wa: #25D366;
@@ -41,7 +42,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background-image: radial-gradient(ellipse at 50% -20%, rgba(107, 27, 209, 0.18), transparent 60%);
+      background-image: radial-gradient(ellipse at 50% -20%, rgba(107, 27, 209, 0.15), transparent 60%);
     }
     .wrap {
       width: 100%;
@@ -50,7 +51,7 @@
       padding: 0 22px;
     }
     .hero {
-      background: linear-gradient(150deg, var(--hero1), var(--hero2));
+      background: linear-gradient(150deg, var(--hero1), var(--hero2) 60%, var(--hero3));
       color: #fff;
       padding: 28px 0 56px;
       border-radius: 0 0 32px 32px;
@@ -65,7 +66,17 @@
       right: -20%;
       width: 70%;
       height: 140%;
-      background: radial-gradient(circle, rgba(255, 194, 26, 0.12), transparent 65%);
+      background: radial-gradient(circle, rgba(255, 194, 26, 0.1), transparent 65%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -50%;
+      left: -20%;
+      width: 60%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(107, 27, 209, 0.25), transparent 65%);
       pointer-events: none;
     }
     .brand {
@@ -74,6 +85,7 @@
       font-size: 1.2rem;
       letter-spacing: -0.01em;
       position: relative;
+      z-index: 1;
     }
     .brand span { color: var(--accent); }
     h1 {
@@ -84,6 +96,7 @@
       letter-spacing: -0.03em;
       margin: 44px 0 16px;
       position: relative;
+      z-index: 1;
     }
     .lead {
       font-size: 1.1rem;
@@ -91,6 +104,7 @@
       max-width: 44ch;
       margin: 0 0 30px;
       position: relative;
+      z-index: 1;
     }
     /* Botones con animación */
     .btn {
@@ -147,7 +161,6 @@
     .btn-wa:hover {
       box-shadow: 0 12px 30px rgba(37, 211, 102, 0.45);
     }
-    /* Animación de pulso sutil para el botón de WhatsApp */
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 8px 22px rgba(0,0,0,0.4), 0 0 0 0 rgba(37, 211, 102, 0.4); }
       50% { box-shadow: 0 8px 22px rgba(0,0,0,0.4), 0 0 0 10px rgba(37, 211, 102, 0); }
@@ -160,6 +173,7 @@
       color: #B5AFFF;
       margin: 14px 0 0;
       position: relative;
+      z-index: 1;
     }
     /* Contenedor del video */
     .video-box {
@@ -231,7 +245,7 @@
       flex: 1;
       padding-bottom: 24px;
     }
-    /* Icono de WhatsApp animado con badge "1" */
+    /* Icono de WhatsApp animado con badge "1" — CLICKEABLE */
     .wa-float {
       display: flex;
       justify-content: center;
@@ -247,12 +261,22 @@
       border-radius: 50%;
       background: var(--wa);
       color: var(--wa-ink);
+      text-decoration: none;
       box-shadow: 0 10px 30px rgba(37, 211, 102, 0.35), 0 0 0 0 rgba(37, 211, 102, 0.5);
       animation: waRing 2.4s ease-in-out infinite;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
     }
     .wa-icon-wrap:hover {
       transform: scale(1.08);
+      box-shadow: 0 14px 38px rgba(37, 211, 102, 0.55), 0 0 0 0 rgba(37, 211, 102, 0.5);
+    }
+    .wa-icon-wrap:active {
+      transform: scale(0.96);
+    }
+    .wa-icon-wrap:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 4px;
     }
     .wa-icon-wrap svg {
       width: 42px;
@@ -331,12 +355,13 @@
 
   <main>
     <div class="wrap">
-      <!-- Cuadro de video incrustado -->
+      <!-- Cuadro de video incrustado con redirección automática -->
       <div class="video-box">
         <p>Si todavía no tienes la nueva presentación de cómo funciona, mírala aquí mismo:</p>
         <div class="video-wrapper">
           <iframe
-            src="https://www.youtube.com/embed/TRQ9HXVQxNw"
+            id="ytPlayer"
+            src="https://www.youtube.com/embed/TRQ9HXVQxNw?enablejsapi=1"
             title="Presentación de cómo funciona Aiviraljobs"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
@@ -366,14 +391,14 @@
         </li>
       </ol>
 
-      <!-- Icono de WhatsApp animado con badge "1" -->
+      <!-- Icono de WhatsApp animado con badge "1" — AHORA ES CLICKEABLE -->
       <div class="wa-float">
-        <div class="wa-icon-wrap" aria-label="Tienes un mensaje pendiente en WhatsApp">
+        <a class="wa-icon-wrap" href="https://wa.me/13232850508?text=Vengo%20de%20YouTube%20y%20me%20gustar%C3%ADa%20reactivarme%20-%20activarme%20en%20wealthstepbystep.%20Gracias%20mi%20nombre%20es%3A%20" target="_blank" rel="noopener" aria-label="Tienes un mensaje pendiente en WhatsApp">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.98 3.86Zm4.5-6.14c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.23-.16-.48-.29Z"/>
           </svg>
           <span class="wa-badge">1</span>
-        </div>
+        </a>
       </div>
     </div>
   </main>
@@ -381,5 +406,73 @@
   <footer>
     <div class="wrap">© Aiviraljobs - Comunidad</div>
   </footer>
+
+  <script>
+    // Redirección a WhatsApp 3 segundos antes de terminar el video
+    (function () {
+      var WA_URL = 'https://wa.me/13232850508?text=Vengo%20de%20YouTube%20y%20me%20gustar%C3%ADa%20reactivarme%20-%20activarme%20en%20wealthstepbystep.%20Gracias%20mi%20nombre%20es%3A%20';
+      var redirectDone = false;
+      var player;
+      var checkInterval;
+
+      function loadYouTubeAPI() {
+        if (window.YT && window.YT.Player) {
+          initPlayer();
+          return;
+        }
+        var tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(tag);
+        window.onYouTubeIframeAPIReady = initPlayer;
+      }
+
+      function initPlayer() {
+        player = new YT.Player('ytPlayer', {
+          events: {
+            'onReady': onPlayerReady,
+            'onStateChange': onPlayerStateChange
+          }
+        });
+      }
+
+      function onPlayerReady() {
+        // Verificación periódica del tiempo restante (respaldo)
+        checkInterval = setInterval(function () {
+          if (redirectDone || !player || !player.getDuration) return;
+          try {
+            var duration = player.getDuration();
+            var current = player.getCurrentTime();
+            if (duration > 0 && current > 0) {
+              var remaining = duration - current;
+              if (remaining > 0 && remaining <= 3) {
+                triggerRedirect();
+              }
+            }
+          } catch (e) { /* ignorar errores */ }
+        }, 500);
+      }
+
+      function onPlayerStateChange(event) {
+        // Respaldo: si el video termina, también redirige
+        if (event.data === YT.PlayerState.ENDED) {
+          triggerRedirect();
+        }
+      }
+
+      function triggerRedirect() {
+        if (redirectDone) return;
+        redirectDone = true;
+        if (checkInterval) clearInterval(checkInterval);
+        window.open(WA_URL, '_blank', 'noopener');
+      }
+
+      // Iniciar cuando el DOM esté listo
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', loadYouTubeAPI);
+      } else {
+        loadYouTubeAPI();
+      }
+    })();
+  </script>
 </body>
 </html>
